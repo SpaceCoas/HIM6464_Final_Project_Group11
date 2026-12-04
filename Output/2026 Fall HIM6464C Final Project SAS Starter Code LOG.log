@@ -1,0 +1,363 @@
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ NOTE: ODS statements in the SAS Studio environment may disable some output features.
+ 69         
+ 70         /*************************************************************************/
+ 71         /* HIM 6464C Final Project                                               */
+ 72         /* Evidence-Based Quality Improvement Analytics Project                  */
+ 73         /*************************************************************************/
+ 74         
+ 75         /* Name(s): Michel Burke, Natalie Paz, Paloma Bornas Contreras*/
+ 76         
+ 77         /* Group #11: */
+ 78         /* GitHub URL: */
+ 79         /* Research Question:ARE PATIENTS WITH  ASSIGNED PRIMARY CARE PROVIDER MORE LIKELY TO BE UP TO DATE ON RECOMMENDED BREAST
+ 79       !  CANCER SCREENING
+ 80          */
+ 81         
+ 82         /*************************************************************************/
+ 83         /* LIBNAME STATEMENT                                                     */
+ 84         /*************************************************************************/
+ 85         
+ 86         libname final "/home/u64551406";
+ NOTE: Libref FINAL was successfully assigned as follows: 
+       Engine:        V9 
+       Physical Name: /home/u64551406
+ 87         proc contents data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 88         run;
+ 
+ NOTE: PROCEDURE CONTENTS used (Total process time):
+       real time           0.04 seconds
+       user cpu time       0.04 seconds
+       system cpu time     0.00 seconds
+       memory              1795.25k
+       OS Memory           27812.00k
+       Timestamp           12/04/2026 05:36:53 AM
+       Step Count                        36  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     61
+       Page Swaps                        0
+       Voluntary Context Switches        7
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           288
+       
+ 
+ 89         
+ 90         /*************************************************************************/
+ 91         /* ODS HTML SETUP                                                       */
+ 92         /*************************************************************************/
+ 93         
+ 94         ods html path="/home/u64551406"
+ 95            file="Final_Project.html"
+ 96            style=htmlblue;
+ NOTE: Writing HTML Body file: Final_Project.html
+ 97         title;
+ 98         footnote;
+ 99         
+ 100        /*************************************************************************/
+ 101        /* PART 1: RESEARCH QUESTION                                         */
+ 102        /*************************************************************************/
+ 103        
+ 104        ods text = "
+ 105        ^{style [fontweight=bold fontsize=14pt] Research Question}
+ 106        
+ 107        ARE PATIENTS WITH  ASSIGNED PRIMARY CARE PROVIDER MORE LIKELY TO BE UP TO DATE ON RECOMMENDED BREAST CANCER SCREENING? */
+ 108        
+ 109        Hypothesis:
+ 110        We believe patients who have an assigned primary care provider are more likely to be up to date on their recommended
+ 110      ! breast cancer screenings compared
+ 111        to patients who do not have an assigned PCP. Having a PCP may help patients stay on track with preventive care, recieve
+ 111      ! screening reminders,
+ 112        and follow through with recommended mammograms.";
+ 113        
+ 114        /*************************************************************************/
+ 115        /* PART 2: ANALYSIS                                                     */
+ 116        /*************************************************************************/
+ 117        
+ 118        ods text="^{style [fontweight=bold fontsize=14pt] Methods}";
+ 119        ods text="Data Preparation and Formats";
+ 120        ods text="The dataset contains 500 patient records and 22 variables. The data will be reviewed to identify missing
+ 120      ! values, review variable formats, and ensure consistency before conducting the analysis. The primary variables for this
+ 120      ! study are assigned primary care provider status and breast cancer screening status. Additional patient characteristics,
+ 120      ! including age, race, insurance type, and rural or urban location, will be used to further examine the relationship.";
+ 121        
+ 122        /*************************************************************************/
+ 123        /* TABLE 1: DESCRIPTIVE ANALYSIS                                        */
+ 124        /*************************************************************************/
+ 125        
+ 126        title1 "Table 1. Study Population Characteristics";
+ 127        
+ 128        proc freq data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 129           tables Age Race_Ethnicity Insurance Rural_Urban
+ 130                  PCP_Assigned Up_To_Date_Screening;
+ 131        run;
+ 
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.07 seconds
+       user cpu time       0.07 seconds
+       system cpu time     0.00 seconds
+       memory              2281.79k
+       OS Memory           31140.00k
+       Timestamp           12/04/2026 05:36:53 AM
+       Step Count                        37  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     452
+       Page Swaps                        0
+       Voluntary Context Switches        19
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           400
+       
+ 
+ 132        /*CHI-SQUARE ANALYSIS*/
+ 133        title1 "PCP Assignment and Breast Cancer Screening";
+ 134        proc freq data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 135           tables PCP_Assigned*Up_To_Date_Screening / chisq;
+ 136        run;
+ 
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.04 seconds
+       system cpu time     0.00 seconds
+       memory              1814.78k
+       OS Memory           31656.00k
+       Timestamp           12/04/2026 05:36:53 AM
+       Step Count                        38  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     178
+       Page Swaps                        0
+       Voluntary Context Switches        34
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           544
+       
+ 
+ 137        /*************************************************************************/
+ 138        /* GRAPH 1                                                              */
+ 139        /*************************************************************************/
+ 140        
+ 141        /* GRAPH 1 */
+ 142        title1 "Figure 1. Breast Cancer Screening by PCP Assignment";
+ 143        proc sgplot data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 144           vbar PCP_Assigned /
+ 145               group=Up_To_Date_Screening
+ 146               groupdisplay=cluster
+ 147               stat=percent;
+ 148           xaxis label="PCP Assignment";
+ 149           yaxis label="Percentage of Patients";
+ 150        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.19 seconds
+       user cpu time       0.09 seconds
+       system cpu time     0.01 seconds
+       memory              15217.53k
+       OS Memory           44840.00k
+       Timestamp           12/04/2026 05:36:54 AM
+       Step Count                        39  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     4341
+       Page Swaps                        0
+       Voluntary Context Switches        252
+       Involuntary Context Switches      4
+       Block Input Operations            0
+       Block Output Operations           672
+       
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ 
+ 151        /*************************************************************************/
+ 152        /* GRAPH 2                                                              */
+ 153        /*************************************************************************/
+ 154        
+ 155        /* GRAPH 2 */
+ 156        
+ 157        title1 "Figure 2. Breast Cancer Screening by Patient Age";
+ 158        
+ 159        proc sgplot data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 160        
+ 161            vbar Age /
+ 162        
+ 163                group=Up_To_Date_Screening
+ 164        
+ 165                groupdisplay=cluster
+ 166        
+ 167                stat=percent;
+ 168        
+ 169            xaxis label="Patient Age";
+ 170        
+ 171            yaxis label="Percentage of Patients";
+ 172        
+ 173        run;
+ 
+ NOTE: Since no format is assigned, the numeric category variable will use the default of BEST6.
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.16 seconds
+       user cpu time       0.05 seconds
+       system cpu time     0.00 seconds
+       memory              2468.15k
+       OS Memory           45220.00k
+       Timestamp           12/04/2026 05:36:54 AM
+       Step Count                        40  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     949
+       Page Swaps                        0
+       Voluntary Context Switches        417
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           536
+       
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ 
+ 174        
+ 175        /*************************************************************************/
+ 176        /* CRUDE LOGISTIC REGRESSION                                            */
+ 177        /*************************************************************************/
+ 178        
+ 179        
+ 180        /* CRUDE LOGISTIC REGRESSION */
+ 181        proc logistic data=final.data descending;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 182           class PCP_Assigned (ref='No') / param=ref;
+ 183           model Up_To_Date_Screening = PCP_Assigned;
+ 184           title "Crude Association Between Assigned PCP and Screening";
+ 185        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.07 seconds
+       user cpu time       0.07 seconds
+       system cpu time     0.00 seconds
+       memory              2751.23k
+       OS Memory           44976.00k
+       Timestamp           12/04/2026 05:36:54 AM
+       Step Count                        41  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     192
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           72
+       
+ 
+ 186        /*************************************************************************/
+ 187        /* ADJUSTED LOGISTIC REGRESSION                                         */
+ 188        /*************************************************************************/
+ 189        
+ 190        /* ADJUSTED LOGISTIC REGRESSION */
+ 191        proc logistic data=final.data;
+ NOTE: Data file FINAL.DATA.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 192        class PCP_Assigned (ref='No')
+ 193             Race_Ethnicity (ref='White')
+ 194             Insurance (ref='Commercial')
+ 195             Rural_Urban (ref='Urban')
+ 196             Annual_Wellness_Visit (ref='No')
+ 197             Reminder_Sent (ref='No')
+ 198             / param=ref;
+ 199        model Up_To_Date_Screening(event='Yes') =
+ 200             PCP_Assigned
+ 201             Age
+ 202             Race_Ethnicity
+ 203             Insurance
+ 204             Rural_Urban
+ 205             Annual_Wellness_Visit
+ 206             No_Show_History
+ 207             Reminder_Sent;
+ 208        title "Adjusted Association Between Assigned PCP and Screening";
+ 209        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set FINAL.DATA.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.10 seconds
+       user cpu time       0.10 seconds
+       system cpu time     0.00 seconds
+       memory              2408.59k
+       OS Memory           44976.00k
+       Timestamp           12/04/2026 05:36:54 AM
+       Step Count                        42  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     167
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           104
+       
+ 
+ 210        /*************************************************************************/
+ 211        /* PART 3: EHR DATA VALIDITY                                         */
+ 212        /*************************************************************************/
+ 213        
+ 214        ods text = "
+ 215        ^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}
+ 216        
+ 217        Write here
+ 218        ";
+ 219        
+ 220        /*************************************************************************/
+ 221        /* PART 4: EXECUTIVE RECOMMENDATION                                  */
+ 222        /*************************************************************************/
+ 223        
+ 224        ods text = "
+ 225        ^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+ 226        
+ 227        Include:
+ 228        
+ 229        * Summary of findings
+ 230        * Recommended interventions
+ 231        * Data infrastructure recommendations
+ 232        * Metrics to monitor
+ 233        * Final recommendation
+ 234        ";
+ 235        
+ 236        /*************************************************************************/
+ 237        /* PART 5: AI EVALUATION                                     */
+ 238        /*************************************************************************/
+ 239        
+ 240        ods text = "
+ 241        ^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+ 242        
+ 243        Discuss the following 1-2 paragraphs:
+ 244        �Why that AI platform was selected instead of the others
+ 245        �What the AI did well
+ 246        �What information was missing
+ 247        �What information required verification
+ 248        �Any potential inaccuracies
+ 249        �Whether the output was appropriate for the audience
+ 250        
+ 251        ";
+ 252        /*************************************************************************/
+ 253        /* CLOSE ODS                                                            */
+ 254        /*************************************************************************/
+ 255        
+ 256        ods html close;
+ 257        
+ 258        
+ 259        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 269        
