@@ -1,13 +1,14 @@
 Team members:
-Natalie Paz
-Michel Burke
+Natalie Paz,
+Michel Burke,
 Paloma Bornas Contreras
 
 Research question:
 Are patients with assigned primary care provider more likely to be up to date on recommended breast cancer secreening?
 
 Brief project description:
+This project explores 
 
 
-Repository structure
-Repository includes sections on data, code, output, the final report, and this read me file. Each of these files has information that pertain to the final project for HIM6464. 
+Repository structure:
+The repository includes sections for data, code, output, the final report, and this README file. Each section contains materials related to the final HIM6464C project, which includes the dataset, SAS code, generated tables and graphs, and the final project findings and recommendations.
